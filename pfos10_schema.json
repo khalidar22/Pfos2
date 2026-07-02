@@ -1,0 +1,14 @@
+{
+  "version": "PFOS v10.1",
+  "files": [
+    "index.html",
+    "style.css",
+    "database.js",
+    "rules.js",
+    "charts.js",
+    "app.js",
+    "README.md",
+    "PFOS_10_Blueprint.md",
+    "NEXT_STEPS.md"
+  ]
+}

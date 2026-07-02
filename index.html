@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFOS v10.1 FULL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">∕</div><div><h1>PFOS 10.1</h1><p>Personal Financial Operating System</p></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">🏠 لوحة القيادة</button>
+      <button class="nav" data-page="timeline">🕒 Timeline</button>
+      <button class="nav" data-page="trends">📊 Trends</button>
+      <button class="nav" data-page="intelligence">🧠 Intelligence</button>
+      <button class="nav" data-page="decisions">✅ Decisions</button>
+      <button class="nav" data-page="report">📄 Executive Report</button>
+    </nav>
+    <section class="quick"><h2>ملخص سريع</h2><div><span>إجمالي الثروة</span><b id="sideGross">—</b></div><div><span>صافي الثروة</span><b id="sideNetWorth">—</b></div><div><span>الدخل</span><b id="sideIncome">—</b></div><div><span>المصروفات</span><b class="bad" id="sideExpenses">—</b></div><div><span>الفائض</span><b id="sideSurplus">—</b></div></section>
+    <section class="inputs"><h2>المدخلات الشهرية</h2><label>Month / Year</label><input id="monthName" value="June 2026" />
+      <details open><summary>الإيرادات والمصروفات</summary><label>الراتب الشهري</label><input type="number" id="salary" value="28600"><label>الدخل الاستثماري الشهري</label><input type="number" id="investmentIncome" value="3500"><label>إجمالي المصروفات الشهرية</label><input type="number" id="monthlyExpenses" value="24000"><label>الفائض الشهري الفعلي</label><input type="number" id="surplus" value="5000"></details>
+      <details open><summary>التمويل الجماعي</summary><label>رأس المال الموجود حالياً</label><input type="number" id="crowdCapital" value="1126154"><label>المتأخرات</label><input type="number" id="lateAmount" value="76319"><label>Late</label><input type="number" id="lateCount" value="4"><label>Open</label><input type="number" id="openCount" value="14"></details>
+      <details><summary>الأصول</summary><label>استثمار البلاد</label><input type="number" id="albiladInvestment" value="856695"><label>رأس مال الأسهم</label><input type="number" id="stocksCapital" value="5460"><label>الاحتياطي النقدي</label><input type="number" id="cashReserve" value="40000"><label>موجودات الأهلي</label><input type="number" id="ahliAssets" value="39924"></details>
+      <details><summary>الديون</summary><label>ديون الراتب القادم</label><input type="number" id="nextSalaryDebt" value="-13864"><label>ديون الأولاد</label><input type="number" id="childrenDebt" value="-67624"><label>ديون عند ناس</label><input type="number" id="peopleDebt" value="-12338"><label>مصروفات غير مجدولة</label><input type="number" id="unplannedDebt" value="-32622"><label>Tabby / Tamara المتبقي</label><input type="number" id="tabbyRemaining" value="-19349"></details>
+      <details><summary>الأحداث المالية</summary><label>تاريخ الحدث</label><input id="eventDate" placeholder="2026-07-03"><label>وصف الحدث</label><input id="eventTitle" placeholder="سداد دين / استلام أرباح"><label>المبلغ</label><input type="number" id="eventAmount" placeholder="5000"><button onclick="addEvent()">إضافة حدث</button></details>
+      <button class="primary" onclick="saveMonth()">حفظ الشهر</button><button onclick="exportJSON()">تصدير JSON</button><button onclick="importJSON()">استيراد JSON</button><button class="danger" onclick="resetData()">إعادة تعيين البيانات</button>
+    </section>
+  </aside>
+  <main class="main">
+    <header class="top"><div><h1>منصة الذكاء المالي — PFOS 10.1</h1><p id="lastUpdate">Last update: —</p></div><div class="live">LIVE ●</div></header>
+    <section id="dashboard" class="page active"><div class="notice">الحفظ يتم داخل المتصفح الحالي. لحفظ نسخة خارجية استخدم زر تصدير JSON.</div><div class="kpi-grid"><article class="kpi"><span>إجمالي الثروة</span><strong id="kpiGross">—</strong><small>SAR</small><div class="spark"></div></article><article class="kpi"><span>صافي الثروة</span><strong id="kpiNet">—</strong><small>SAR</small><div class="spark"></div></article><article class="kpi"><span>الدخل الشهري</span><strong id="kpiIncome">—</strong><small>SAR</small><div class="spark"></div></article><article class="kpi"><span>المصروفات</span><strong class="bad" id="kpiExpenses">—</strong><small>SAR</small><div class="spark red-spark"></div></article><article class="kpi"><span>الفائض</span><strong id="kpiSurplus">—</strong><small>SAR</small><div class="spark"></div></article></div><div class="metric-grid"><article class="card"><h2>صافي الثروة</h2><div class="gauge green"><span id="netWorth">—</span></div><p>إجمالي الثروة ناقص إجمالي الديون.</p></article><article class="card"><h2>الاعتماد على الراتب</h2><div class="gauge red"><span id="salaryDependency">—</span></div><p>كلما انخفض كان أفضل.</p></article><article class="card"><h2>كفاية الاحتياطي</h2><div class="gauge yellow"><span id="reserveMonths">—</span></div><p>القاعدة: 3 إلى 6 أشهر.</p></article><article class="card"><h2>تغطية الاستثمار</h2><div class="gauge green"><span id="investCover">—</span></div><p>الدخل الاستثماري ÷ المصروفات.</p></article></div><article class="decision"><div><h2>قرار النظام</h2><p id="systemDecision">—</p><small id="decisionEvidence">—</small></div><div class="score"><div id="scoreCircle">—</div><span>PFOS Score</span></div></article></section>
+    <section id="timeline" class="page"><article class="panel"><h2>Financial Timeline</h2><p>هذه الذاكرة المالية للنظام.</p><div id="timelineList" class="timeline"></div></article></section>
+    <section id="trends" class="page"><article class="panel"><h2>Trends</h2><p id="trendWarning">—</p><div class="chart-grid" id="charts"></div></article></section>
+    <section id="intelligence" class="page"><article class="panel"><h2>Financial Intelligence</h2><div id="intelligenceBody"></div></article></section>
+    <section id="decisions" class="page"><article class="panel"><h2>Top Decisions</h2><div id="decisionList"></div></article></section>
+    <section id="report" class="page"><article class="report"><h2>Executive Report</h2><h3 id="reportMonth">—</h3><div id="reportBody"></div><button class="primary" onclick="window.print()">طباعة / حفظ PDF</button></article></section>
+  </main>
+  <script src="database.js"></script><script src="rules.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body></html>
